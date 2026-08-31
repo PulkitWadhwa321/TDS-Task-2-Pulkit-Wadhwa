@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NSUT TDS: The Campus Trading Cards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb3b1",
+                        "inverse-primary": "#a7c8ff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "secondary-container": "#e0283c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#1e1e1e",
+                        "surface-container": "#eeeeee",
+                        "outline": "#737780",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-tertiary-container": "#9c9b9b",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#bb0027",
+                        "tertiary-container": "#333333",
+                        "secondary-fixed": "#ffdad8",
+                        "on-secondary-fixed": "#410007",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-error": "#ffffff",
+                        "on-background": "#1a1c1c",
+                        "background": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "outline-variant": "#c3c6d1",
+                        "primary-container": "#003366",
+                        "primary": "#001e40",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface-container-low": "#f3f3f3",
+                        "on-primary-container": "#799dd6",
+                        "on-surface-variant": "#43474f",
+                        "surface-bright": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface": "#f9f9f9",
+                        "surface-tint": "#3a5f94",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-primary-fixed": "#001b3c",
+                        "primary-fixed": "#d5e3ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed-variant": "#92001c",
+                        "surface-dim": "#dadada",
+                        "surface-variant": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px",
+                        "card-padding": "16px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "title-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .group:hover .group-hover\:rotate-y-180,
+        .group:focus .group-focus\:rotate-y-180,
+        .group:active .group-active\:rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-texture {
+            background-image: url('data:image/svg+xml;utf8,<svg width="4" height="4" viewBox="0 0 4 4" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1v1H0zm2 2h1v1H2z" fill="rgba(0,0,0,0.02)"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-lg">
+
+<header class="bg-surface dark:bg-surface-container-highest text-primary dark:text-primary-fixed-dim font-headline-lg text-headline-lg docked full-width top-0 border-b border-outline-variant/30 shadow-sm z-40 hidden md:flex">
+<div class="flex justify-between items-center w-full px-gutter h-16 max-w-7xl mx-auto">
+<div class="font-display-lg text-title-md text-primary dark:text-primary-fixed font-bold tracking-tight">
+                NSUT TDS
+            </div>
+<nav class="flex gap-6"><a class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 px-4 py-2 rounded-lg" href="marketplace.html">Market</a><a class="text-primary font-bold border-b-2 border-primary hover:bg-surface-container-high transition-colors duration-200 active:scale-95 px-4 py-2" href="home.html">Home</a><a class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 px-4 py-2 rounded-lg" href="trading_hub.html">Trade</a><a class="text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200 active:scale-95 px-4 py-2 rounded-lg" href="leaderboard.html">Leaderboard</a></nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                    S   
+                </div>
+</div>
+</div>
+</header>
+
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-12 max-w-[1600px] mx-auto w-full">
+<div class="text-center mb-16">
+<h1 class="font-display-lg text-display-lg text-primary mb-4">The Campus Trading Cards</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Discover the iconic locations of Netaji Subhas University of Technology through this exclusive digital collection.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter perspective-1000">
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The Central Library" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/2021-12/1_4.jpg"/>
+<div class="absolute top-4 right-4 bg-primary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">star</span> Epic
+                            </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The Central Library</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Academic Hub</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 95</span>
+<span>DEF: 80</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x3</span></div>
+</div>
+</div>
+
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-primary-container rounded-xl border-2 border-primary p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface/20 flex items-center justify-center mb-6 border border-surface/30">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">local_library</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary-container mb-4">The Central Library</h3>
+<p class="font-body-lg text-body-lg text-surface-container-low/90 italic px-4">
+                            "A hub of knowledge with over 100,000 volumes and 24/7 study zones."
+                        </p>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full px-4">
+<div class="bg-surface/10 rounded-lg p-2 text-on-primary-container">
+<div class="font-label-caps text-[10px] opacity-70">Rarity</div>
+<div class="font-bold">Epic</div>
+</div>
+<div class="bg-surface/10 rounded-lg p-2 text-on-primary-container">
+<div class="font-label-caps text-[10px] opacity-70">Edition</div>
+<div class="font-bold">1st Ed.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The Admin Block" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/inline-images/32_0.jpg"/>
+<div class="absolute top-4 right-4 bg-secondary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">diamond</span> Legendary
+                            </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The Admin Block</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Administrative Core</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 100</span>
+<span>DEF: 100</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x1</span></div>
+</div>
+</div>
+
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-secondary-container rounded-xl border-2 border-secondary p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface/20 flex items-center justify-center mb-6 border border-surface/30">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container">account_balance</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-secondary-container mb-4">The Admin Block</h3>
+<p class="font-body-lg text-body-lg text-surface-container-lowest/90 italic px-4">
+                            "The heart of campus operations, featuring iconic neoclassical architecture."
+                        </p>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full px-4">
+<div class="bg-surface/10 rounded-lg p-2 text-on-secondary-container">
+<div class="font-label-caps text-[10px] opacity-70">Rarity</div>
+<div class="font-bold">Legendary</div>
+</div>
+<div class="bg-surface/10 rounded-lg p-2 text-on-secondary-container">
+<div class="font-label-caps text-[10px] opacity-70">Edition</div>
+<div class="font-bold">1st Ed.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The Sports Complex" class="w-full h-full object-cover" src="https://www.nsut.ac.in/sites/default/files/2025-08/running%20track.jpg"/>
+<div class="absolute top-4 right-4 bg-primary-fixed-dim text-primary font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md border border-primary/20">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Rare
+                            </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The Sports Complex</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Athletics Center</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 85</span>
+<span>DEF: 90</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x5</span></div>
+</div>
+</div>
+
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface-container-high rounded-xl border-2 border-outline p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-4xl text-primary">sports_soccer</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-4">The Sports Complex</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic px-4">"A world-class arena where the spirit of cricket and football unites the entire campus."</p>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full px-4">
+<div class="bg-primary/5 rounded-lg p-2 text-primary">
+<div class="font-label-caps text-[10px] opacity-70">Rarity</div>
+<div class="font-bold">Rare</div>
+</div>
+<div class="bg-primary/5 rounded-lg p-2 text-primary">
+<div class="font-label-caps text-[10px] opacity-70">Edition</div>
+<div class="font-bold">1st Ed.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The Student Centre" class="w-full h-full object-cover" src="https://www.nsut.ac.in/sites/default/files/inline-images/download.jpg"/>
+<div class="absolute top-4 right-4 bg-surface-container text-on-surface font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md border border-outline/20">
+<span class="material-symbols-outlined text-[14px]">circle</span> Common
+                            </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The Student Centre</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Social Hub</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 70</span>
+<span>DEF: 70</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x12</span></div>
+</div>
+</div>
+
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface-container rounded-xl border border-outline-variant p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface-lowest flex items-center justify-center mb-6 shadow-sm border border-outline/10">
+<span class="material-symbols-outlined text-4xl text-on-surface">restaurant</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-4">The Student Centre</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic px-4">"The heart of campus life, famous for its spicy samosas, masala chai, and endless student debates."</p>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full px-4">
+<div class="bg-surface/50 rounded-lg p-2 text-on-surface">
+<div class="font-label-caps text-[10px] opacity-70">Rarity</div>
+<div class="font-bold">Common</div>
+</div>
+<div class="bg-surface/50 rounded-lg p-2 text-on-surface">
+<div class="font-label-caps text-[10px] opacity-70">Edition</div>
+<div class="font-bold">1st Ed.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The Grand Fountain" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/inline-images/1599038395phpImfPh0.jpeg"/>
+<div class="absolute top-4 right-4 bg-primary-fixed-dim text-primary font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md border border-primary/20">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Rare
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The Grand Fountain</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Landmark</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 75</span>
+<span>DEF: 85</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x2</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface-container-high rounded-xl border-2 border-outline p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-4xl text-primary">water_drop</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-4">The Grand Fountain</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic px-4">"A crystalline masterpiece at the heart of the campus gardens."</p>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="Academic Block 6" class="w-full h-full object-cover" src="https://media.collegedekho.com/media/img/institute/crawled_images/neta1.jpg?width=640"/>
+<div class="absolute top-4 right-4 bg-primary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">star</span> Epic
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">Academic Block 6</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Modern Learning</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 90</span>
+<span>DEF: 85</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x4</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-primary-container rounded-xl border-2 border-primary p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface/20 flex items-center justify-center mb-6 border border-surface/30">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">domain</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary-container mb-4">Academic Block 6</h3>
+<p class="font-body-lg text-body-lg text-surface-container-low/90 italic px-4">"Contemporary architecture housing the next generation of innovators."</p>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="Main Campus Gate" class="w-full h-full object-cover" src="https://www.mappls.com/place/6C2ABE_1669197735027_0.png"/>
+<div class="absolute top-4 right-4 bg-secondary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">diamond</span> Legendary
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">Main Campus Gate</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">The Entrance</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 95</span>
+<span>DEF: 95</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x1</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-secondary-container rounded-xl border-2 border-secondary p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface/20 flex items-center justify-center mb-6 border border-surface/30">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container">gate</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-secondary-container mb-4">Main Campus Gate</h3>
+<p class="font-body-lg text-body-lg text-surface-container-lowest/90 italic px-4">"The grand portal to excellence and academic achievement."</p>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="APJ Abdul Kalam Hall" class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBQoVHXymH8gK9wiIYLZIdjwLPDNGtxhdKmqPCXlLISw&s=10"/>
+<div class="absolute top-4 right-4 bg-primary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">star</span> Epic
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">APJ Abdul Kalam Hall</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Auditorium</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 88</span>
+<span>DEF: 82</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x3</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-primary-container rounded-xl border-2 border-primary p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface/20 flex items-center justify-center mb-6 border border-surface/30">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">theater_comedy</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary-container mb-4">APJ Hall</h3>
+<p class="font-body-lg text-body-lg text-surface-container-low/90 italic px-4">"A prestigious venue for intellectual discourse and cultural events."</p>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The North Gate" class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl0VUgdJu_3IHa68K_Ul5FfT4lngjc6ouU7x8-b9y1Gw&s=10"/>
+<div class="absolute top-4 right-4 bg-surface-container text-on-surface font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md border border-outline/20">
+<span class="material-symbols-outlined text-[14px]">circle</span> Common
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The North Gate</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Access Point</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 70</span>
+<span>DEF: 75</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x8</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface-container rounded-xl border border-outline-variant p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-surface-lowest flex items-center justify-center mb-6 shadow-sm border border-outline/10">
+<span class="material-symbols-outlined text-4xl text-on-surface">meeting_room</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-4">The North Gate</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic px-4">"A bustling entry point for students and faculty alike."</p>
+</div>
+</div>
+</div>
+
+<div class="group h-[500px] w-full rounded-xl cursor-pointer outline-none" tabindex="0">
+<div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 group-focus:rotate-y-180 group-active:rotate-y-180 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.1)] rounded-xl">
+<div class="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-xl border border-outline-variant/30 overflow-hidden card-texture flex flex-col">
+<div class="h-2/3 w-full relative">
+<img alt="The NSUT Lake" class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNjBEnaLXOhz7HuBke6KERBrZGcpDzd7OuhpMiEf4UNg&s=10"/>
+<div class="absolute top-4 right-4 bg-primary-fixed-dim text-primary font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1 shadow-md border border-primary/20">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Rare
+                </div>
+</div>
+<div class="p-card-padding flex-grow flex flex-col justify-between bg-surface z-10 relative border-t border-outline-variant/20">
+<div>
+<h3 class="font-title-md text-title-md text-primary mb-1">The NSUT Lake</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Nature Spot</p>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-caps">
+<span>POW: 80</span>
+<span>DEF: 90</span>
+<span class="bg-secondary/10 px-2 py-0.5 rounded text-secondary font-bold">x2</span></div>
+</div>
+</div>
+<div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface-container-high rounded-xl border-2 border-outline p-card-padding flex flex-col justify-center items-center text-center shadow-inner card-texture">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+<span class="material-symbols-outlined text-4xl text-primary">waves</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-4">The NSUT Lake</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic px-4">"A serene escape offering peace and reflection amidst campus life."</p>
+</div>
+</div>
+</div></div>
+</main>
+
+<nav class="bg-surface dark:bg-inverse-surface border-t border-outline-variant/20 bg-surface/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe md:hidden"><a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-110 duration-300 ease-out" href="#"><span class="material-symbols-outlined">style</span><span class="font-label-caps text-label-caps mt-1">Home</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all scale-110 duration-300 ease-out" href="#"><span class="material-symbols-outlined">storefront</span><span class="font-label-caps text-label-caps mt-1">Market</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all scale-110 duration-300 ease-out" href="#"><span class="material-symbols-outlined">swap_horiz</span><span class="font-label-caps text-label-caps mt-1">Trade</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all scale-110 duration-300 ease-out" href="#"><span class="material-symbols-outlined">leaderboard</span><span class="font-label-caps text-label-caps mt-1">Rankings</span></a></nav>
+
+<footer class="bg-surface-container-low dark:bg-tertiary-container border-t border-outline-variant/10 py-8 px-margin-desktop mt-12 mb-16 md:mb-0">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container text-center md:text-left">
+                © 2024 Netaji Subhas University of Technology • Collegiate Trading Card System
+            </div>
+<div class="flex gap-4">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline transition-all opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/policies-and-guidelines">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline transition-all opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/policies-and-guidelines">University Guidelines</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary underline transition-all opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/contact-us">Support</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

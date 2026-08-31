@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace - NSUT TDS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-fixed-dim": "#ffb3b1",
+                "surface-container-lowest": "#ffffff",
+                "secondary-container": "#e0283c",
+                "surface-dim": "#dadada",
+                "on-tertiary-fixed": "#1b1c1c",
+                "primary-container": "#003366",
+                "inverse-surface": "#2f3131",
+                "on-primary": "#ffffff",
+                "on-tertiary-container": "#9c9b9b",
+                "surface-container": "#eeeeee",
+                "on-primary-container": "#799dd6",
+                "on-surface": "#1a1c1c",
+                "on-tertiary-fixed-variant": "#474747",
+                "primary-fixed-dim": "#a7c8ff",
+                "surface-container-low": "#f3f3f3",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#e8e8e8",
+                "tertiary-fixed": "#e4e2e1",
+                "on-background": "#1a1c1c",
+                "on-secondary-container": "#fffbff",
+                "inverse-primary": "#a7c8ff",
+                "tertiary": "#1e1e1e",
+                "surface-tint": "#3a5f94",
+                "secondary-fixed": "#ffdad8",
+                "outline-variant": "#c3c6d1",
+                "inverse-on-surface": "#f1f1f1",
+                "primary-fixed": "#d5e3ff",
+                "surface-container-highest": "#e2e2e2",
+                "on-error-container": "#93000a",
+                "error": "#ba1a1a",
+                "outline": "#737780",
+                "on-error": "#ffffff",
+                "surface-bright": "#f9f9f9",
+                "on-secondary-fixed": "#410007",
+                "on-primary-fixed": "#001b3c",
+                "error-container": "#ffdad6",
+                "tertiary-container": "#333333",
+                "surface-variant": "#e2e2e2",
+                "tertiary-fixed-dim": "#c8c6c6",
+                "on-primary-fixed-variant": "#1f477b",
+                "surface": "#f9f9f9",
+                "background": "#f9f9f9",
+                "secondary": "#bb0027",
+                "primary": "#001e40",
+                "on-surface-variant": "#43474f",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed-variant": "#92001c"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-mobile": "16px",
+                "card-padding": "16px",
+                "stack-sm": "8px",
+                "stack-md": "16px",
+                "stack-lg": "32px",
+                "gutter": "24px",
+                "margin-desktop": "64px",
+                "unit": "4px"
+        },
+        "fontFamily": {
+                "display-lg": [
+                        "Montserrat"
+                ],
+                "label-caps": [
+                        "JetBrains Mono"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Montserrat"
+                ],
+                "headline-lg-mobile": [
+                        "Montserrat"
+                ],
+                "title-md": [
+                        "Montserrat"
+                ],
+                "body-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "title-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    .tactile-texture {
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    }
+    .card-shadow {
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.1);
+        border-color: #001e40;
+    }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col">
+
+<header class="bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-gutter">
+<div class="font-display-lg text-headline-lg-mobile md:text-display-lg font-bold text-primary dark:text-on-primary-container tracking-tight">
+            NSUT TDS
+        </div>
+
+<div class="hidden md:flex items-center bg-surface-container-low rounded-lg px-3 py-2 border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface w-64 placeholder-on-surface-variant" placeholder="Search Market..." style="font-family: 'Inter', sans-serif;" type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-title-md text-title-md"><a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary font-bold pb-1 transition-colors active:scale-95 duration-150" href="marketplace.html">Market</a><a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-colors active:scale-95 duration-150" href="home.html">Home</a><a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-colors active:scale-95 duration-150" href="trading_hub.html">Trade</a><a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary transition-colors active:scale-95 duration-150" href="leaderboard.html">Leaderboard</a></nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block p-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hidden sm:block p-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-title-md overflow-hidden border border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                    S   
+                </div>
+</div>
+</div>
+</header>
+
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-stack-lg max-w-[1440px] mx-auto w-full">
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-gutter gap-stack-md">
+<div class="w-full md:w-auto">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-stack-sm">Card Marketplace</h1>
+<p class="text-body-lg text-on-surface-variant">Trade and collect exclusive NSUT Chronicle assets.</p>
+</div>
+<button class="bg-primary text-on-primary border border-primary px-6 py-3 rounded-lg font-title-md hover:brightness-90 hover:shadow-md transition-all active:scale-95 flex items-center gap-2 w-full md:w-auto justify-center md:justify-start">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+            Add Your Card to Market
+        </button>
+</div>
+
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-stack-md lg:gap-stack-sm mb-stack-lg pb-stack-md border-b border-outline-variant">
+<div class="flex flex-wrap items-center gap-stack-sm w-full lg:w-auto">
+<span class="font-label-caps text-on-surface-variant mr-2 w-full sm:w-auto">FILTERS:</span>
+<button class="px-4 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-body-sm transition-colors">All</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant bg-transparent text-on-surface hover:border-primary transition-colors font-body-sm">Rare</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant bg-transparent text-on-surface hover:border-primary transition-colors font-body-sm">Ultra-Rare</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant bg-transparent text-on-surface hover:border-primary transition-colors font-body-sm">Common</button>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start lg:justify-end">
+<span class="font-label-caps text-on-surface-variant">SORT BY:</span>
+<select class="bg-transparent border-none text-body-sm text-primary font-medium focus:ring-0 cursor-pointer pl-0">
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Recently Added</option>
+</select>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter"><!-- Card 1: Common -->
+<article class="bg-surface-container-lowest border border-[#3333331a] rounded-lg p-card-padding card-shadow card-hover transition-all duration-200 relative overflow-hidden group cursor-pointer tactile-texture flex flex-col h-full">
+<div class="relative w-full aspect-[0.67] mb-stack-md rounded bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="The Sports Complex" class="w-full h-full object-cover" src="https://www.nsut.ac.in/sites/default/files/2025-08/running%20track.jpg"/>
+<div class="absolute top-2 right-2 bg-surface-container-high text-on-surface px-2 py-1 rounded font-label-caps tracking-widest text-[10px] shadow-sm border border-outline-variant">COMMON</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-title-md text-primary leading-tight">The Sports Complex</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-sm line-clamp-2">Listed by: Arjun</p>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2 flex-grow">Where legends are made on the field. High energy student life.</p>
+<div class="mt-auto pt-stack-sm border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">PRICE</span>
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="toll">toll</span>
+<span>320 CR</span>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bg-surface-container-lowest border border-[#3333331a] rounded-lg p-card-padding card-shadow card-hover transition-all duration-200 relative overflow-hidden group cursor-pointer tactile-texture flex flex-col h-full">
+<div class="relative w-full aspect-[0.67] mb-stack-md rounded bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="The Grand Fountain" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/inline-images/1599038395phpImfPh0.jpeg"/>
+<div class="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded font-label-caps tracking-widest text-[10px] shadow-sm border border-white/20">RARE</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-title-md text-primary leading-tight">The Grand Fountain</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-sm line-clamp-2">Listed by: Priyanka</p>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2 flex-grow">A majestic architectural centerpiece of the campus.</p>
+<div class="mt-auto pt-stack-sm border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">PRICE</span>
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="toll">toll</span>
+<span>2,850 CR</span>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bg-surface-container-lowest border border-[#3333331a] rounded-lg p-card-padding card-shadow card-hover transition-all duration-200 relative overflow-hidden group cursor-pointer tactile-texture flex flex-col h-full">
+<div class="relative w-full aspect-[0.67] mb-stack-md rounded bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="APJ Abdul Kalam Hall" class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBQoVHXymH8gK9wiIYLZIdjwLPDNGtxhdKmqPCXlLISw&s=10"/>
+<div class="absolute top-2 right-2 bg-secondary text-white px-2 py-1 rounded font-label-caps tracking-widest text-[10px] shadow-sm border border-white/20">EPIC</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-title-md text-primary leading-tight">APJ Abdul Kalam Hall</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-sm line-clamp-2">Listed by: Ishaan</p>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2 flex-grow">A prestigious auditorium named after the Missile Man of India.</p>
+<div class="mt-auto pt-stack-sm border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">PRICE</span>
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="toll">toll</span>
+<span>1,100 CR</span>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bg-surface-container-lowest border border-[#3333331a] rounded-lg p-card-padding card-shadow card-hover transition-all duration-200 relative overflow-hidden group cursor-pointer tactile-texture flex flex-col h-full">
+<div class="relative w-full aspect-[0.67] mb-stack-md rounded bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="The Grand Library" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/2021-12/1_4.jpg"/>
+<div class="absolute top-2 right-2 bg-tertiary text-white px-2 py-1 rounded font-label-caps tracking-widest text-[10px] shadow-sm border border-white/20">LEGENDARY</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-stack-sm">
+<h3 class="font-title-md text-primary leading-tight">The Grand Library</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-sm line-clamp-2">Listed by: Ananya</p>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2 flex-grow">The ultimate symbol of academic prestige at NSUT.</p>
+<div class="mt-auto pt-stack-sm border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">PRICE</span>
+<div class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="toll">toll</span>
+<span>12,500 CR</span>
+</div>
+</div>
+</div>
+</article></div>
+</main>
+
+<footer class="bg-surface-container-highest dark:bg-tertiary-container border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-lg w-full mt-auto">
+<div class="flex flex-col items-center md:items-start mb-stack-md md:mb-0">
+<span class="font-title-md text-title-md font-bold text-primary mb-2">NSUT TDS</span>
+<span class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container opacity-80 hover:opacity-100 text-center md:text-left">© 2024 NSUT TDS. All University Guidelines strictly followed.</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-6 font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/departments">Academic Integrity</a>
+<a class="hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/policies-and-guidelines">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/policies-and-guidelines">Trading Terms</a>
+<a class="hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="https://www.nsut.ac.in/en/contact-us">Help Center</a>
+</nav>
+</footer>
+</body>
+</html>

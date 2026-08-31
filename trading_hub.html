@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Trading Hub | NSUT TDS</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb3b1",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#e0283c",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-container": "#003366",
+                        "inverse-surface": "#2f3131",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#9c9b9b",
+                        "surface-container": "#eeeeee",
+                        "on-primary-container": "#799dd6",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-background": "#1a1c1c",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-primary": "#a7c8ff",
+                        "tertiary": "#1e1e1e",
+                        "surface-tint": "#3a5f94",
+                        "secondary-fixed": "#ffdad8",
+                        "outline-variant": "#c3c6d1",
+                        "inverse-on-surface": "#f1f1f1",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline": "#737780",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-fixed": "#410007",
+                        "on-primary-fixed": "#001b3c",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#333333",
+                        "surface-variant": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "secondary": "#bb0027",
+                        "primary": "#001e40",
+                        "on-surface-variant": "#43474f",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#92001c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "card-padding": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "title-md": ["Montserrat"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .fade-out {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+        .slide-in {
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(0.95); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col overflow-x-hidden">
+
+<header class="bg-surface border-b border-outline-variant shadow-sm flex flex-wrap lg:flex-nowrap justify-between items-center px-4 lg:px-margin-desktop py-4 w-full sticky top-0 z-50 gap-4">
+    <div class="flex items-center justify-between w-full lg:w-auto gap-4">
+        <div class="hidden lg:flex items-center bg-surface-container-highest px-3 py-2 rounded-full border border-outline-variant focus-within:border-primary transition-colors lg:order-1">
+            <span class="material-symbols-outlined text-outline">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-body-sm ml-2 w-48 text-on-surface" placeholder="Search..." type="text"/>
+        </div>
+        <a class="font-display-lg text-2xl lg:text-display-lg font-bold text-primary lg:order-2" href="#">NSUT TDS</a>
+        <div class="flex lg:hidden items-center gap-2 text-primary">
+            <button class="p-2 hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+            <div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center font-bold text-on-primary-fixed border border-primary">
+                S
+            </div>
+        </div>
+    </div>
+
+    <div class="flex lg:hidden w-full items-center bg-surface-container-highest px-3 py-2 rounded-full border border-outline-variant focus-within:border-primary transition-colors order-3">
+        <span class="material-symbols-outlined text-outline">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-body-sm ml-2 w-full text-on-surface" placeholder="Search..." type="text"/>
+    </div>
+    <nav class="flex w-full lg:w-auto overflow-x-auto gap-2 lg:gap-gutter order-4 lg:order-none no-scrollbar">
+        <a class="font-title-md text-sm lg:text-title-md text-on-surface-variant hover:text-primary transition-colors py-2 px-3 hover:bg-surface-container-high rounded-lg whitespace-nowrap active:scale-95 duration-150" href="marketplace.html">Market</a>
+        <a class="font-title-md text-sm lg:text-title-md text-on-surface-variant hover:text-primary transition-colors py-2 px-3 hover:bg-surface-container-high rounded-lg whitespace-nowrap active:scale-95 duration-150" href="home.html">Home</a>
+        <a class="font-title-md text-sm lg:text-title-md text-secondary border-b-2 border-secondary font-bold pb-1 transition-colors py-2 px-3 hover:bg-surface-container-high rounded-t-lg whitespace-nowrap active:scale-95 duration-150" href="trading_hub.html">Trade</a>
+        <a class="font-title-md text-sm lg:text-title-md text-on-surface-variant hover:text-primary transition-colors py-2 px-3 hover:bg-surface-container-high rounded-lg whitespace-nowrap active:scale-95 duration-150" href="leaderboard.html">Leaderboard</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-stack-md text-primary">
+        <button class="p-2 hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+        <button class="p-2 hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">settings</span></button>
+        <div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center font-bold text-on-primary-fixed border border-primary">
+            S
+        </div>
+    </div>
+</header>
+
+
+<main class="flex-grow container mx-auto px-4 md:px-margin-desktop py-8 md:py-margin-desktop max-w-5xl">
+    <div class="text-center mb-stack-lg">
+        <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-stack-sm">Trading Hub</h1>
+        <p class="font-body-sm md:font-body-lg text-on-surface-variant max-w-2xl mx-auto">Review incoming offers from other collectors. Negotiate wisely to build your ultimate academic legacy.</p>
+    </div>
+
+    <div class="relative min-h-[400px] flex items-center justify-center" id="trading-stage">
+
+        <div class="bg-surface-container-lowest border border-outline-variant shadow-sm rounded-xl p-4 md:p-card-padding w-full max-w-3xl relative overflow-hidden slide-in" id="active-trade-card">
+            <div class="card-texture absolute inset-0 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col items-center">
+
+                <div class="w-full flex flex-col sm:flex-row justify-between items-start sm:items-center mb-stack-md pb-stack-sm border-b border-surface-container-highest gap-4 sm:gap-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold" id="trader-initial">R</div>
+                        <div>
+                            <p class="font-title-md text-title-md text-on-surface leading-tight" id="trader-name">Rohan D.</p>
+                            <p class="font-body-sm text-on-surface-variant">is offering a trade</p>
+                        </div>
+                    </div>
+                    <span class="font-label-caps text-label-caps px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full border border-outline-variant">Pending</span>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-gutter w-full justify-center my-stack-md">
+
+                    <div class="flex flex-col items-center group w-full md:w-auto">
+                        <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">They Offer</p>
+                        <div class="w-40 h-56 bg-surface-container rounded-lg border border-outline-variant shadow-sm relative overflow-hidden group-hover:-translate-y-1 transition-transform duration-300">
+
+                            <img id="offering-img" class="w-full h-full object-cover" src="https://nsut.ac.in/sites/default/files/inline-images/32_0.jpg" alt="Offering Item"/>
+                            <div class="absolute bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-sm p-2 border-t border-outline-variant">
+                                <p class="font-body-sm text-center font-bold text-primary truncate" id="offering-name">Admin Block</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex md:flex items-center justify-center text-outline-variant transform rotate-90 md:rotate-0">
+                        <span class="material-symbols-outlined text-4xl">swap_horiz</span>
+                    </div>
+
+                    <div class="flex flex-col items-center group w-full md:w-auto">
+                        <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">For Your</p>
+                        <div class="w-40 h-56 bg-surface-container rounded-lg border border-outline-variant shadow-sm relative overflow-hidden group-hover:-translate-y-1 transition-transform duration-300">
+
+                            <img id="requesting-img" class="w-full h-full object-cover" src="https://www.nsut.ac.in/sites/default/files/2025-08/running%20track.jpg" alt="Requesting Item"/>
+                            <div class="absolute bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-sm p-2 border-t border-outline-variant">
+                                <p class="font-body-sm text-center font-bold text-primary truncate" id="requesting-name">Sports Complex</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 w-full mt-stack-md justify-center">
+                    <button class="w-full sm:w-auto px-6 py-2 border border-primary text-primary hover:bg-surface-container-high font-body-lg font-medium rounded-DEFAULT transition-all shadow-sm hover:shadow-md" id="btn-reject">
+                        Reject Offer
+                    </button>
+                    <button class="w-full sm:w-auto px-6 py-2 bg-primary text-on-primary border border-primary hover:brightness-90 font-body-lg font-medium rounded-DEFAULT transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2" id="btn-accept">
+                        Accept Trade <span class="material-symbols-outlined text-sm">handshake</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden text-center w-full max-w-lg bg-surface border border-outline-variant p-4 md:p-margin-desktop rounded-xl shadow-sm slide-in mx-4" id="completion-state">
+            <span class="material-symbols-outlined text-5xl text-primary mb-4">inventory_2</span>
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-stack-sm">All Caught Up!</h2>
+            <p class="font-body-sm md:font-body-lg text-on-surface-variant mb-stack-lg">Thank you for showing interest! You've reviewed all pending offers.</p>
+            <p class="font-body-sm md:font-body-lg text-on-surface mb-stack-lg">Why not add your own trade offer to the market?</p>
+            <button class="w-full sm:w-auto px-6 py-3 bg-primary text-on-primary border border-primary hover:brightness-90 font-body-lg font-medium rounded-DEFAULT transition-all shadow-sm">
+                Create New Offer
+            </button>
+        </div>
+    </div>
+</main>
+
+
+<div class="fixed inset-0 z-[100] flex items-center justify-center hidden" id="success-modal">
+    <div class="absolute inset-0 bg-tertiary/50 backdrop-blur-sm" id="modal-backdrop"></div>
+    <div class="bg-surface-container-lowest border border-outline-variant shadow-lg rounded-xl p-6 md:p-card-padding max-w-sm w-full mx-4 relative z-10 text-center slide-in">
+        <div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mx-auto mb-4 border border-outline-variant">
+            <span class="material-symbols-outlined text-3xl text-secondary">verified</span>
+        </div>
+        <h3 class="font-title-md text-title-md text-primary mb-2">Congratulations!</h3>
+        <p class="font-body-sm text-on-surface-variant mb-stack-md">Trade accepted successfully. Your collection has been updated.</p>
+        <button class="w-full px-4 py-2 bg-primary text-on-primary rounded-DEFAULT hover:brightness-90 transition-colors font-medium" id="btn-close-modal">
+            Continue
+        </button>
+    </div>
+</div>
+
+
+<footer class="bg-surface-container-highest dark:bg-tertiary-container border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-4 lg:px-margin-desktop py-8 lg:py-stack-lg w-full mt-auto gap-6 lg:gap-0">
+    <div class="font-title-md text-title-md font-bold text-primary opacity-80 hover:opacity-100 transition-opacity text-center lg:text-left">
+        NSUT TDS
+    </div>
+    <div class="flex flex-wrap justify-center gap-4 lg:gap-gutter font-body-sm text-body-sm text-on-surface-variant">
+        <a class="hover:text-secondary transition-colors" href="https://www.nsut.ac.in/en/academic-integrity">Academic Integrity</a>
+        <a class="hover:text-secondary transition-colors" href="https://www.nsut.ac.in/en/policies-and-guidelines">Privacy Policy</a>
+        <a class="hover:text-secondary transition-colors" href="https://www.nsut.ac.in/en/policies-and-guidelines">Trading Terms</a>
+        <a class="hover:text-secondary transition-colors" href="https://www.nsut.ac.in/en/contact-us">Help Center</a>
+    </div>
+    <div class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container text-center lg:text-right">
+        © 2026 NSUT TDS. All University Guidelines strictly followed.
+    </div>
+</footer>
+
+
+<script>
+    const trades = [
+        { 
+            id: 1, 
+            user: "Rohan D.", 
+            offering: "Admin Block", 
+            requesting: "Sports Complex", 
+            offImg: "https://nsut.ac.in/sites/default/files/inline-images/32_0.jpg",
+            reqImg: "https://www.nsut.ac.in/sites/default/files/2025-08/running%20track.jpg"
+        },
+        { 
+            id: 2, 
+            user: "Ananya S.", 
+            offering: "Main Campus Gate", 
+            requesting: "Central Library", 
+            offImg: "https://www.mappls.com/place/6C2ABE_1669197735027_0.png",
+            reqImg: "https://nsut.ac.in/sites/default/files/2021-12/1_4.jpg"
+        },
+        { 
+            id: 3, 
+            user: "Kabir M.", 
+            offering: "NSUT Lake", 
+            requesting: "APJ Abdul Kalam Hall", 
+            offImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNjBEnaLXOhz7HuBke6KERBrZGcpDzd7OuhpMiEf4UNg&s=10",
+            reqImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBQoVHXymH8gK9wiIYLZIdjwLPDNGtxhdKmqPCXlLISw&s=10"
+        }
+    ];
+
+    let currentTradeIndex = 0;
+
+
+    const cardContainer = document.getElementById('active-trade-card');
+    const completionState = document.getElementById('completion-state');
+    const modal = document.getElementById('success-modal');
+    
+    const elTraderName = document.getElementById('trader-name');
+    const elTraderInit = document.getElementById('trader-initial');
+    const elOffName = document.getElementById('offering-name');
+    const elOffImg = document.getElementById('offering-img');
+    const elReqName = document.getElementById('requesting-name');
+    const elReqImg = document.getElementById('requesting-img');
+
+    function renderTrade() {
+        if (currentTradeIndex >= trades.length) {
+            showCompletion();
+            return;
+        }
+
+        const trade = trades[currentTradeIndex];
+        
+        cardContainer.classList.remove('slide-in', 'fade-out');
+        void cardContainer.offsetWidth; // trigger reflow
+        cardContainer.classList.add('slide-in');
+
+        elTraderName.textContent = trade.user;
+        elTraderInit.textContent = trade.user.charAt(0);
+        elOffName.textContent = trade.offering;
+        elReqName.textContent = trade.requesting;
+        elOffImg.src = trade.offImg;
+        elReqImg.src = trade.reqImg;
+    }
+
+    function showCompletion() {
+        cardContainer.classList.add('hidden');
+        completionState.classList.remove('hidden');
+    }
+
+    function handleNext() {
+        cardContainer.classList.add('fade-out');
+        setTimeout(() => {
+            currentTradeIndex++;
+            renderTrade();
+        }, 300);
+    }
+
+
+    document.getElementById('btn-reject').addEventListener('click', handleNext);
+    
+    document.getElementById('btn-accept').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        handleNext();
+    });
+    
+    document.getElementById('modal-backdrop').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        handleNext();
+    });
+
+
+    renderTrade();
+</script>
+</body>
+</html>
